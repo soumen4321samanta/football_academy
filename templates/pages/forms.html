@@ -1,0 +1,87 @@
+{% load static %}
+
+<section id="contact" class="section-padding fade-in">
+    <h2>Academy Application Form</h2>
+    <p class="section-subtitle">Ready to join your dream academy? Fill out the details below.</p>
+    
+    <div class="form-container">
+      <form method="post" action="{% url 'apply' %}" id="detailedForm">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Student Name *</label>
+            <input type="text" name="student_name" placeholder="Enter student's full name" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Date of Birth *</label>
+            <input type="date" name="dob" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Gender *</label>
+            <select name="gender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Course / Academy *</label>
+            <select name="course" id="program" required>
+              <option value="">Select Academy</option>
+              <option value="Football">Football Academy</option>
+              <option value="Cricket">Cricket Academy</option>
+              <option value="Abacus">Abacus Academy</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Father's Name</label>
+            <input type="text" name="father_name" placeholder="Enter father's name">
+          </div>
+          
+          <div class="form-group">
+            <label>Mother's Name</label>
+            <input type="text" name="mother_name" placeholder="Enter mother's name">
+          </div>
+          
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" name="mobile_number" placeholder="Enter 10-digit mobile number" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter valid email address" required>
+          </div>
+          
+          <div class="form-group full-width">
+            <label>Home Address *</label>
+            <textarea name="address" rows="3" placeholder="Enter full residential address" required></textarea>
+          </div>
+          
+          <div class="form-group full-width">
+            <label>Previous Experience (If any)</label>
+            <textarea name="experience" rows="2" placeholder="Tell us about any previous training or matches played..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">Submit Application</button>
+      </form>
+    </div>
+  </section>
+  
+  <div id="successModal" class="modal-overlay">
+    <div class="modal-content">
+      <i class="fas fa-check-circle success-icon"></i>
+      <h3>Application Submitted!</h3>
+      <p>Thank you for applying to West Medinipur Academy. Our team will contact you shortly.</p>
+      <button class="btn" onclick="closeModal()" style="margin-top: 20px;">Done</button>
+    </div>
+  </div>
+
+{% comment %} <script src="{% static 'js/forms.js' %}"></script> {% endcomment %}
+

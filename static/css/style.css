@@ -1,0 +1,1177 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+  --primary: #fbbf24; /* Amber Gold */
+  --primary-hover: #d97706;
+  --secondary: #0b1120; /* Deep Navy */
+  --accent: #3b82f6; /* Electric Blue */
+  --text-light: #f3f4f6;
+  --text-gray: #9ca3af;
+  --dark-bg: #111827;
+  --glass: rgba(17, 24, 39, 0.85);
+  --font-heading: 'Teko', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--secondary);
+  color: var(--text-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   2. UTILITIES & ANIMATIONS
+   ========================================= */
+.section-padding {
+  padding: 80px 10%;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(45deg, var(--primary), var(--primary-hover));
+  color: var(--secondary);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: var(--text-light);
+  opacity: 0.2;
+  transition: var(--transition);
+  z-index: -1;
+  transform: skewX(-20deg);
+}
+
+.btn:hover::before {
+  width: 150%;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(251, 191, 36, 0.3);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  color: var(--primary);
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-gray);
+  margin-bottom: 60px;
+}
+
+/* =========================================
+   3. HEADER & NAVBAR
+   ========================================= */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+header.scrolled {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  padding: 15px 5%;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo img {
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+}
+
+.logo span {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--text-light);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--primary);
+  transition: var(--transition);
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: var(--primary);
+}
+
+#menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* =========================================
+   4. HERO SECTION
+   ========================================= */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out, transform 6s ease;
+  transform: scale(1);
+  z-index: 0;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: 7rem;
+  line-height: 1;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  animation: slideDown 1s ease-out;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  animation: slideUp 1s ease-out 0.3s backwards;
+}
+
+/* Flexbox for Hero Buttons */
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  animation: fadeIn 1s ease-out 0.6s backwards;
+}
+
+/* Dropdown styling */
+.admission-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.transparent-btn {
+  background: transparent;
+  border: 2px solid var(--text-light);
+  color: var(--text-light);
+}
+
+.transparent-btn:hover {
+  background: var(--text-light);
+  color: var(--secondary);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: var(--text-light);
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+  border-radius: 4px;
+  top: 100%;
+  left: 0;
+  text-align: left;
+}
+
+.dropdown-menu a {
+  color: var(--secondary);
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.dropdown-menu a:hover {
+  background-color: #ddd;
+  color: var(--primary-hover);
+}
+
+.admission-dropdown:hover .dropdown-menu {
+  display: block;
+  animation: fadeInUp 0.3s ease;
+}
+
+/* =========================================
+   5. ABOUT & STATS (Updated with Academy Cards)
+   ========================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.about-card {
+  background: var(--dark-bg);
+  padding: 40px 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.about-icon {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+  transition: transform 0.4s ease;
+}
+
+.about-card:hover .about-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.about-card h3 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: var(--text-light);
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+
+.about-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+/* Quote Styling */
+.about-quote {
+  margin-top: 25px;
+  padding-left: 15px;
+  border-left: 4px solid var(--primary);
+  font-style: italic;
+  color: #d1d5db; /* Bright gray */
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Stats Container Styling */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.stat-box {
+  background: var(--dark-bg);
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.stat-box:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary);
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  color: var(--primary);
+  line-height: 1;
+}
+
+/* =========================================
+   6. COURSES
+   ========================================= */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+.course-card {
+  background: var(--dark-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: var(--transition);
+}
+
+.course-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.course-img {
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.course-card:hover .course-img {
+  transform: scale(1.05);
+}
+
+.course-info {
+  padding: 25px;
+  position: relative;
+}
+
+.badge {
+  background: var(--primary);
+  color: var(--secondary);
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+  position: absolute;
+  top: -15px;
+  right: 20px;
+}
+
+.course-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.course-info p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   7. ADMISSION (Steps)
+   ========================================= */
+.admission-steps {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  position: relative;
+}
+
+.step {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+  padding: 30px;
+  position: relative;
+}
+
+.step-icon {
+  width: 80px;
+  height: 80px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 2rem;
+  color: var(--accent);
+  transition: var(--transition);
+}
+
+.step:hover .step-icon {
+  background: var(--accent);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+/* =========================================
+   8. TEAM
+   ========================================= */
+.team-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.team-card {
+  width: 300px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.team-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.team-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  transform: translateY(10px);
+  transition: var(--transition);
+}
+
+.team-card:hover img {
+  transform: scale(1.1);
+}
+
+.team-card:hover .team-info {
+  transform: translateY(0);
+}
+
+/* =========================================
+   9. PRICING & MEMBERSHIP PLANS (Upgraded)
+   ========================================= */
+.price-cards {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.price-card {
+  position: relative; /* Needed for the ribbon */
+  background: rgba(17, 24, 39, 0.8); /* Slight Glassmorphism */
+  backdrop-filter: blur(10px);
+  padding: 50px 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 320px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  overflow: hidden; /* Keeps ribbon inside edges */
+}
+
+/* Hover Effect for Normal Cards */
+.price-card:hover {
+  transform: translateY(-15px);
+  border-color: rgba(251, 191, 36, 0.5); /* Golden Glow Border */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Featured / Pro Squad Card */
+.price-card.featured {
+  background: linear-gradient(145deg, #1f2937, #111827);
+  border: 2px solid var(--primary);
+  transform: scale(1.08); /* Makes it slightly bigger */
+  z-index: 10;
+  box-shadow: 0 0 40px rgba(251, 191, 36, 0.15);
+}
+
+/* Hover Effect for Featured Card */
+.price-card.featured:hover {
+  transform: scale(1.08) translateY(-10px);
+  box-shadow: 0 15px 50px rgba(251, 191, 36, 0.4);
+}
+
+/* "Most Popular" Ribbon Design */
+.ribbon {
+  position: absolute;
+  top: 25px;
+  right: -35px;
+  background: var(--primary);
+  color: var(--secondary);
+  padding: 5px 40px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Pricing Text Styling */
+.price-amount {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 20px 0;
+  font-family: var(--font-heading);
+}
+
+.price-amount span {
+  font-size: 1.2rem;
+  color: var(--text-gray);
+  font-family: var(--font-body);
+}
+
+/* Features List Styling */
+.price-card ul {
+  list-style: none;
+  margin-bottom: 35px;
+  text-align: left;
+}
+
+.price-card ul li {
+  margin-bottom: 15px;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+}
+
+.price-card ul li i {
+  color: var(--primary);
+  margin-right: 12px;
+  font-size: 1.1rem;
+}
+
+/* Custom Outline Button for Normal Cards */
+.outline-btn {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.outline-btn:before {
+  background: var(--primary);
+}
+
+.outline-btn:hover {
+  background: var(--primary);
+  color: var(--secondary);
+}
+
+/* Mobile Responsiveness for Pricing */
+@media (max-width: 768px) {
+  .price-card.featured {
+    transform: scale(1); /* Removes scaling on mobile so it fits screen */
+  }
+  .price-card.featured:hover {
+    transform: translateY(-10px);
+  }
+}
+/* =========================================
+   10. GALLERY (Pro Slider Style)
+   ========================================= */
+.gallery-slider {
+  position: relative;
+  width: 100%;
+  max-width: 1000px; 
+  height: 600px; 
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #000; 
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.gallery-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1.5s ease-in-out; 
+}
+
+.gallery-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.gallery-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; 
+  padding: 10px; 
+  transition: transform 15s linear;
+}
+
+.gallery-slide.active img {
+  transform: scale(1.03); 
+}
+
+/* =========================================
+   11. DETAILED CONTACT / ADMISSION FORM
+   ========================================= */
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--dark-bg);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px 15px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  color: white;
+  font-family: var(--font-body);
+  transition: var(--transition);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.2);
+}
+
+/* =========================================
+   12. SUCCESS MODAL (POP-UP)
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--dark-bg);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+  transform: scale(0.8);
+  transition: all 0.3s ease-in-out;
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #10b981;
+  margin-bottom: 15px;
+}
+
+.modal-content h3 {
+  color: var(--text-light);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.modal-content p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   13. FOOTER PROMOTION BANNER
+   ========================================= */
+.footer-promo {
+  background: linear-gradient(135deg, var(--primary) 0%, #d97706 100%);
+  border-radius: 15px;
+  padding: 35px 50px;
+  margin: 0 auto 50px auto; 
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(251, 191, 36, 0.3);
+  color: var(--secondary);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.promo-content h2 {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  color: var(--secondary);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.promo-content p {
+  font-size: 1.05rem;
+  font-weight: 600;
+  max-width: 700px;
+  color: rgba(11, 17, 32, 0.85);
+}
+
+.promo-btn {
+  background: var(--secondary);
+  color: var(--text-light);
+  border: 2px solid transparent;
+  font-size: 1.1rem;
+  padding: 15px 35px;
+}
+
+.promo-btn:before {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.promo-btn:hover {
+  background: transparent;
+  color: var(--secondary);
+  border-color: var(--secondary);
+  box-shadow: none;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   14. MAIN FOOTER
+   ========================================= */
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 60px 5% 0px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-col h3 {
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.tagline {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #e5e7eb;
+}
+
+.training-list {
+  list-style: none;
+  columns: 2;
+}
+
+.training-list li {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.training-list li i {
+  color: var(--primary);
+  margin-right: 8px;
+}
+
+.social-links a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: #333;
+  color: #fff;
+  border-radius: 50%;
+  margin-right: 10px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  background: var(--primary);
+  color: #000;
+  transform: rotate(360deg);
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* =========================================
+   15. DEVELOPER PROMOTION FOOTER
+   ========================================= */
+.footer-developer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  text-align: center;
+  background-color: #0b1120;
+  padding-bottom: 20px;
+}
+
+.footer-developer p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+
+.footer-developer strong {
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.dev-msg {
+  color: var(--text-gray);
+  font-size: 0.85rem !important;
+  margin-bottom: 15px !important;
+}
+
+.dev-social-links a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 35px;
+  height: 35px;
+  background: rgba(255,255,255,0.1);
+  color: var(--text-light);
+  border-radius: 50%;
+  margin: 0 8px;
+  text-decoration: none;
+  transition: var(--transition);
+  font-size: 0.9rem;
+}
+
+.dev-social-links a:hover {
+  background: var(--primary);
+  color: var(--secondary);
+  transform: translateY(-3px);
+}
+/* =========================================
+   16. NEW FOOTER ANIMATIONS & BACK TO TOP
+   ========================================= */
+
+/* 1. Shining Effect on Promo Button */
+.promo-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: shine 3s infinite; /* Button will shine every 3 seconds */
+}
+
+@keyframes shine {
+  0% { left: -100%; }
+  20% { left: 200%; }
+  100% { left: 200%; }
+}
+
+/* 2. Hover Slide Effect for Training List */
+.training-list li {
+  transition: transform 0.3s ease, color 0.3s ease;
+  cursor: default;
+}
+
+.training-list li:hover {
+  transform: translateX(8px); /* Slides slightly to the right */
+  color: var(--primary); /* Turns golden */
+}
+
+/* 3. Glowing Shadow for Social Icons on Hover */
+.social-links a:hover, .dev-social-links a:hover {
+  box-shadow: 0 0 15px var(--primary);
+}
+
+/* 4. Back to Top Button Styling */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  background: var(--primary);
+  color: var(--secondary);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(251, 191, 36, 0.6); /* Golden glow */
+  background: #fff;
+}
+
+/* =========================================
+   17. MEDIA QUERIES (Mobile Adjustments)
+   ========================================= */
+@media (max-width: 768px) {
+  h2 { font-size: 3rem; }
+  .hero-content h1 { font-size: 4rem; }
+  
+  #menu-toggle { display: block; }
+  
+  nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--secondary);
+    padding: 20px;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transition: 0.5s ease-in-out;
+  }
+  
+  nav.active {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .gallery-slider {
+    height: 400px;
+    border-radius: 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-container {
+    padding: 25px 15px;
+  }
+
+  .footer-promo {
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 20px;
+    margin-bottom: 40px;
+  }
+  
+  .promo-content h2 {
+    text-align: center !important;
+    font-size: 2.2rem;
+  }
+  
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Animations Keyframes */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

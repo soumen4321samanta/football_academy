@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+  <section id="home" class="hero">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?q=80&w=2000&auto=format&fit=crop');"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1551958219-acbc608c6377?q=80&w=2000&auto=format&fit=crop');"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1510566337590-2fc1f21d0faa?q=80&w=2000&auto=format&fit=crop');"></div>
+    
+    <div class="hero-content">
+      <h1>Forge Your <br>Legacy</h1>
+      <p>Join the premier youth football academy. World-class training, elite facilities, and a pathway to professional football.</p>
+     <div class="hero-actions">
+        <a href="#courses" class="btn">Explore Courses</a>
+        <div class="admission-dropdown">
+          <button class="btn transparent-btn">
+            Apply Now <i class="fas fa-caret-down"></i>
+          </button>
+          <div class="dropdown-menu">
+            <a href="#contact" onclick="setProgram('Football')">Football</a>
+            <a href="#contact" onclick="setProgram('Cricket')">Cricket</a>
+            <a href="#contact" onclick="setProgram('Abacus')">Abacus</a>
+          </div>
+        </div>
+      </div>
+  </div>
+</div> 
+
+    </div>
+  </section>
+
+ <section id="about" class="section-padding fade-in">
+    <h2>About Our Academies</h2>
+    <p class="section-subtitle">Empowering youth through sports, discipline, and mental development.</p>
+    
+    <div class="about-grid">
+      
+      <div class="about-card">
+        <div class="about-icon"><i class="fas fa-futbol"></i></div>
+        <h3>Football Academy</h3>
+        <p>At our Football Academy, we believe football is more than just a game — it is a journey of discipline, passion, and determination. We focus on building not only skilled players but also strong individuals with confidence, teamwork, and leadership qualities.</p>
+        <p>Our training is designed to develop technical skills, tactical awareness, and physical fitness while nurturing a winning mindset.</p>
+        <blockquote class="about-quote">“Play with passion, train with purpose, and achieve greatness.”</blockquote>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon"><i class="fas fa-baseball-bat-ball"></i></div>
+        <h3>Cricket Academy</h3>
+        <p>Cricket is a game of patience, strategy, and precision. At our Cricket Academy, we train young talents to master the fundamentals while developing advanced techniques required for competitive cricket.</p>
+        <p>We emphasize discipline, focus, and sportsmanship, helping players grow both on and off the field. Whether you are a beginner or a pro, we ensure continuous improvement.</p>
+        <blockquote class="about-quote">“Every great cricketer starts with a dream — we help you turn it into reality.”</blockquote>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon"><i class="fas fa-calculator"></i></div>
+        <h3>Abacus Academy</h3>
+        <p>Our Abacus Academy is dedicated to sharpening young minds through innovative learning techniques. Abacus training enhances mental math skills, concentration, memory, and problem-solving abilities.</p>
+        <p>We believe that a strong mind creates a strong future. Through fun and interactive sessions, students develop confidence, speed, and accuracy in calculations.</p>
+        <blockquote class="about-quote">“Train your brain, unlock your potential, and excel in every step of life.”</blockquote>
+      </div>
+
+    </div>
+
+    <div class="stats-container" style="margin-top: 60px;">
+      <div class="stat-box">
+        <div class="stat-number" data-target="150">0</div>
+        <p>Active Players</p>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" data-target="12">0</div>
+        <p>Pro Coaches</p>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" data-target="25">0</div>
+        <p>Trophies Won</p>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number" data-target="100">0</div>
+        <p>% Success Rate</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" class="section-padding fade-in" style="background: #0b1120;">
+    <h2>Our Courses</h2>
+    <p class="section-subtitle">Training programs designed for every age and skill level.</p>
+    
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1526232761682-d26e03ac148e');"></div>
+        <div class="course-info">
+          <span class="badge">Ages 5-10</span>
+          <h3>Grassroots</h3>
+          <p>Fun, engagement, and basic ball mastery. Developing a love for the game.</p>
+          <br>
+          <a href="#contact" class="btn" style="padding: 8px 20px; font-size: 0.8rem;">Enroll</a>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-img" style="background-image: url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68');"></div>
+        <div class="course-info">
+          <span class="badge">Ages 11-16</span>
+          <h3>Youth Development</h3>
+          <p>Tactical awareness, physical conditioning, and advanced technical drills.</p>
+          <br>
+          <a href="#contact" class="btn" style="padding: 8px 20px; font-size: 0.8rem;">Enroll</a>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-img" style="background-image: url('https://nhfantasystorage.blob.core.windows.net/xflnewshub-storage/2025/04/football-drill.jpg');"></div>
+        <div class="course-info">
+          <span class="badge">Ages 17+</span>
+          <h3>Elite Performance</h3>
+          <p>High-intensity training simulating professional environments. Career prep.</p>
+          <br>
+          <a href="#contact" class="btn" style="padding: 8px 20px; font-size: 0.8rem;">Enroll</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admission" class="section-padding fade-in">
+    <h2>Admission Process</h2>
+    <p class="section-subtitle">Your journey to the top starts here. Simple 3-step entry.</p>
+
+    <div class="admission-steps">
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-file-signature"></i></div>
+        <h4>1. Registration</h4>
+        <p style="color:var(--text-gray)">Fill out the online form below with player details.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-running"></i></div>
+        <h4>2. The Trials</h4>
+        <p style="color:var(--text-gray)">Attend a 2-day assessment session at our grounds.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-handshake"></i></div>
+        <h4>3. Selection</h4>
+        <p style="color:var(--text-gray)">Successful candidates are offered a squad contract.</p>
+      </div>
+    </div>
+    
+    <div style="text-align:center; margin-top:50px;">
+        <a href="#contact" class="btn">Start Registration</a>
+    </div>
+  </section>
+
+  <section id="team" class="section-padding fade-in" style="background: #0b1120;">
+    <h2>Technical Staff</h2>
+    <div class="team-container">
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d" alt="Coach">
+        <div class="team-info">
+          <h3>John Lewis</h3>
+          <p style="color:var(--primary)">Head Coach (UEFA A)</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919" alt="Coach">
+        <div class="team-info">
+          <h3>Sarah Paul</h3>
+          <p style="color:var(--primary)">Youth Director</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e" alt="Coach">
+        <div class="team-info">
+          <h3>Mike Brown</h3>
+          <p style="color:var(--primary)">Fitness Coach</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="pricing" class="section-padding fade-in">
+    <h2>Membership Plans</h2>
+    <p class="section-subtitle">Choose the perfect training plan for your career goals.</p>
+    
+    <div class="price-cards">
+      
+      <div class="price-card">
+        <h3>Academy</h3>
+        <div class="price-amount">$50<span>/mo</span></div>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> 2x Training / Week</li>
+          <li><i class="fas fa-check-circle"></i> Basic Kit Included</li>
+          <li><i class="fas fa-check-circle"></i> Insurance</li>
+        </ul>
+        <a href="#contact" class="btn outline-btn" onclick="setProgram('Football')">Select Plan</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="ribbon">Most Popular</div> <h3>Pro Squad</h3>
+        <div class="price-amount">$85<span>/mo</span></div>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> 4x Training / Week</li>
+          <li><i class="fas fa-check-circle"></i> Full Nike Kit</li>
+          <li><i class="fas fa-check-circle"></i> Weekend Matches</li>
+          <li><i class="fas fa-check-circle"></i> Video Analysis</li>
+        </ul>
+        <a href="#contact" class="btn" onclick="setProgram('Football')">Select Plan</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Elite 1-on-1</h3>
+        <div class="price-amount">$120<span>/mo</span></div>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> Private Coaching</li>
+          <li><i class="fas fa-check-circle"></i> Nutrition Plan</li>
+          <li><i class="fas fa-check-circle"></i> Physiotherapy</li>
+        </ul>
+        <a href="#contact" class="btn outline-btn" onclick="setProgram('Football')">Select Plan</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="gallery" class="section-padding fade-in" style="background: #0b1120;">
+  <h2>Moments</h2>
+  <div class="gallery-slider">
+    <div class="gallery-slide active">
+      <img src={% static "images/A1.jpeg" %} alt="West Medinipur Academy Training">
+    </div>
+    <div class="gallery-slide">
+      <img src={% static "images/p1.jpeg" %} alt="Advance Grassroot Coaching Camp">
+    </div>
+    <div class="gallery-slide">
+      <img src={% static "images/PS2.jpeg" %} alt="Football Coaching Camp Details">
+    </div>
+    <div class="gallery-slide">
+      <img src={% static "images/PS3.jpeg" %} alt="Cricket Academy Flyer">
+    </div>
+    <div class="gallery-slide">
+      <img src={% static "images/PS4.jpeg" %} alt="Football Trial Information">
+    </div>
+    <div class="gallery-slide">
+      <img src={% static "images/PS5.jpeg" %} alt="Special Training Program">
+    </div>
+  </div>
+</section>
+
+
+{% comment %} {% include "pages/forms.html" %} {% endcomment %}
+ {% include 'pages/forms.html' %}
+
+
+{% endblock %}
